@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Present Perfect Exercise</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        margin: 0;
+        background: linear-gradient(135deg, #f0f8ff, #e6f2ff);
+        color: #333;
+      }
+      header {
+        background: #0077b6;
+        color: white;
+        padding: 20px;
+        text-align: center;
+      }
+      h2 {
+        margin: 0;
+      }
+      .container {
+        padding: 30px;
+      }
+      .question {
+        margin-bottom: 20px;
+        background: #ffffffcc;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      input {
+        width: 250px;
+        padding: 8px;
+        border: 2px solid #ccc;
+        border-radius: 5px;
+        transition: border-color 0.3s;
+      }
+      input:focus {
+        border-color: #0077b6;
+        outline: none;
+      }
+      button {
+        background: #0077b6;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      button:hover {
+        background: #023e8a;
+      }
+      .result {
+        font-weight: bold;
+        margin-top: 20px;
+        font-size: 18px;
+      }
+      footer {
+        background: #03045e;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        margin-top: 40px;
+      }
+      footer a {
+        margin: 0 10px;
+        display: inline-block;
+      }
+      footer img {
+        width: 30px;
+        height: 30px;
+        vertical-align: middle;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h2>Present Perfect Interactive Exercise</h2>
+    </header>
+
+    <div class="container">
+      <form id="exercise">
+        <div class="question">
+          1. She ________ (finish) her homework already.<br />
+          <input type="text" id="q1" />
+        </div>
+        <div class="question">
+          2. We ________ (not/see) that movie yet.<br />
+          <input type="text" id="q2" />
+        </div>
+        <div class="question">
+          3. They ________ (travel) to Europe twice this year.<br />
+          <input type="text" id="q3" />
+        </div>
+        <div class="question">
+          4. I ________ (just/eat) lunch, so I’m not hungry.<br />
+          <input type="text" id="q4" />
+        </div>
+        <div class="question">
+          5. He ________ (never/play) tennis before.<br />
+          <input type="text" id="q5" />
+        </div>
+        <button type="button" onclick="checkAnswers()">Check Answers</button>
+      </form>
+
+      <div class="result" id="result"></div>
+    </div>
+
+    <footer>
+      <p>
+        Online exercise created and designed in Santiago de Puriscal, San José,
+        Costa Rica. Wednesday August 12th, 2026.
+      </p>
+      <p>Designed by: Josbrevar07</p>
+      <a href="https://walink.co/341b8e" target="_blank"
+        ><img
+          src="https://cdn-icons-png.flaticon.com/512/733/733585.png"
+          alt="WhatsApp"
+      /></a>
+      <a href="https://www.instagram.com/josbrevar07/" target="_blank"
+        ><img
+          src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"
+          alt="Instagram"
+      /></a>
+      <a href="https://www.facebook.com/josue.brenesvargas" target="_blank"
+        ><img
+          src="https://cdn-icons-png.flaticon.com/512/733/733547.png"
+          alt="Facebook"
+      /></a>
+      <a href="https://www.youtube.com/@josbrevar0773" target="_blank"
+        ><img
+          src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png"
+          alt="YouTube"
+      /></a>
+    </footer>
+
+    <script>
+      function checkAnswers() {
+        const answers = {
+          q1: "has finished",
+          q2: "haven’t seen",
+          q3: "have travelled",
+          q4: "have just eaten",
+          q5: "has never played",
+        };
+
+        let score = 0;
+        for (let key in answers) {
+          const userAnswer = document
+            .getElementById(key)
+            .value.trim()
+            .toLowerCase();
+          if (userAnswer === answers[key]) {
+            score++;
+            document.getElementById(key).style.borderColor = "limegreen";
+            document.getElementById(key).style.backgroundColor = "#d4edda";
+          } else {
+            document.getElementById(key).style.borderColor = "red";
+            document.getElementById(key).style.backgroundColor = "#f8d7da";
+          }
+        }
+        document.getElementById("result").innerText =
+          "You got " +
+          score +
+          " out of " +
+          Object.keys(answers).length +
+          " correct.";
+      }
+    </script>
+  </body>
+</html>
